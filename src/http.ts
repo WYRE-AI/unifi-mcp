@@ -188,9 +188,9 @@ export async function startHttpTransport(): Promise<Server> {
       }
     }
 
-    // Body cap runs only after S2S and credential checks so unauthenticated callers still get 401.
+    // Check POST body size after authentication and let the transport handle other methods.
     const contentLength = Number(headerValue(req.headers['content-length']));
-    if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BODY_BYTES) {
+    if (req.method === 'POST' && Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BODY_BYTES) {
       res.writeHead(413, { 'Content-Type': 'application/json' });
       res.end(
         JSON.stringify({
