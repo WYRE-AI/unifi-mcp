@@ -19,7 +19,10 @@ Per-version release notes for tagged releases are published on the [GitHub Relea
   most 10 s, after waiting that long; each attempt gets its own timeout. With no `Retry-After`,
   or a longer one, the error is returned at once (no invented backoff). The tool error says
   `Try again in N s.` (60 s when UniFi sends no `Retry-After`), and
-  `UniFiRateLimitError.retryAfterSeconds` holds the same N (at least 1).
+  `UniFiRateLimitError.retryAfterSeconds` holds the same N (at least 1). The retry
+  warning logs the route template (for example `/v1/hosts/{param}`), never the concrete host or
+  SD-WAN config ID, and a failure to release the unread 429 body is logged at debug level with
+  the status instead of being swallowed.
 
 ### Added
 
