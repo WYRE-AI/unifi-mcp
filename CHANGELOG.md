@@ -39,4 +39,5 @@ Per-version release notes for tagged releases are published on the [GitHub Relea
 ### Changed
 
 - Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+- Declared Node 20 support is removed: `engines.node` is now `>=22.12.0` (was `^20.19.0 || >=22.12.0`; Node 20 is end of life). The Docker image now builds and runs on `node:26-alpine` (was `node:20-alpine`), and CI tests on Node 22.x and 26.x.
 
